@@ -1,7 +1,7 @@
 [project]
 name = "complaint-triage"
 version = "0.1.0"
-description = "Add your description here"
+description = "Which AI should a bank use to triage customer complaints? 6 approaches benchmarked on 500 CFPB complaints."
 readme = "README.md"
 authors = [
     { name = "Jayanth Kodamanchili", email = "Jayanthkodamanchili@gmail.com" }
@@ -35,3 +35,5 @@ dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.5",
 ]
+[tool.pytest.ini_options]
+filterwarnings = ["ignore::DeprecationWarning"]

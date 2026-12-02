@@ -125,7 +125,7 @@ def classify_in_app(complaint: str, choice: str):
 
     product, sure = tfidf_guess(complaint)
     tfidf_answer = {"product": product, "tfidf_confidence": round(sure, 3)}
-    tfidf_note = f"**TF-IDF** (runs on this computer, $0): {product}, {sure:.0%} sure."
+    tfidf_note = f"**TF-IDF** (runs on this computer, $0): {product}, {sure:.1%} sure."
     if choice == TFIDF_ONLY or sure >= THRESHOLD:
         if choice == ROUTER:
             tfidf_note += (
@@ -150,7 +150,7 @@ def classify_in_app(complaint: str, choice: str):
 matplotlib.use("Agg")  # draw charts in memory, no pop-up window (safe on Windows)
 RESULTS = pd.read_csv("evals/results.csv")
 ROUTER_ROW = {  # from evals/hybrid.py (Phase 4): TF-IDF + Claude, threshold 0.6
-    "approach": "Router: TF-IDF + Claude",
+    "approach": "Smart router",
     "accuracy_%": 88.6,
     "cleaned_acc_%": 95.2,
     "usd_per_1k": 0.043,

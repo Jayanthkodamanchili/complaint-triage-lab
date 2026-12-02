@@ -6,6 +6,6 @@ import sys
 sys.path.insert(0, "src")
 
 # Part 2: open the stadium (our 4-tab page) and start it
-from complaint_triage.app import demo  # noqa: E402
+from complaint_triage.app import demo
 
 demo.launch()
